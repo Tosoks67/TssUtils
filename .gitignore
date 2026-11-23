@@ -3,5 +3,4 @@
 /bin
 /obj
 /packages
-*.sln.DotSettings.user
 *.user
