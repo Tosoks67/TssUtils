@@ -6,6 +6,7 @@ using Microsoft.Build.Framework;
 using TssUtils.Code.Classes;
 using TssUtils.Code.Classes.Results;
 using TssUtils.Code.Extensions;
+using TssUtils.LocalizedResources;
 using Task = Microsoft.Build.Utilities.Task;
 
 namespace TssUtils.Code;
@@ -43,7 +44,11 @@ public class BuildTask : Task
                             )
                                 return (value, path);
 
-                            Log.LogWarning($"Failed the load of assembly name for [output] {Path.GetFileName(path)}");
+                            Log.LogWarning(
+                                LocalizedBuildTask.AssemblyNameLoadFailed,
+                                "output",
+                                Path.GetFileName(path)
+                            );
                             return null;
                         }
                     )
@@ -64,7 +69,10 @@ public class BuildTask : Task
                                 return (value, path);
 
                             Log.LogWarning(
-                                $"Failed the load of assembly name for [reference] {Path.GetFileName(path)}");
+                                LocalizedBuildTask.AssemblyNameLoadFailed,
+                                "reference",
+                                Path.GetFileName(path)
+                            );
                             return null;
                         }
                     )
@@ -75,7 +83,7 @@ public class BuildTask : Task
 
             if (!File.Exists(AssemblyPath))
             {
-                Log.LogError("Target DLL not found: " + AssemblyPath);
+                Log.LogError(LocalizedBuildTask.TargetDllNotFound, AssemblyPath);
                 return false;
             }
 
@@ -86,7 +94,7 @@ public class BuildTask : Task
                     {
                         if (BlacklistedAssemblyNames.Any(name => name == tuple.Name.Name))
                         {
-                            LogMsg($"Assembly {tuple.Name.Name} is blacklisted. Skipping.");
+                            LogFormatted(LocalizedBuildTask.AssemblyBlacklisted, tuple.Name.Name);
                             return null;
                         }
 
@@ -109,7 +117,7 @@ public class BuildTask : Task
                         )
                             return value;
 
-                        Log.LogWarning($"Failed the loading of assembly {tuple.Name}");
+                        Log.LogWarning(LocalizedBuildTask.AssemblyLoadFailed, tuple.Name);
                         return null;
                     }
                 )
@@ -124,7 +132,7 @@ public class BuildTask : Task
                         )
                             return types;
 
-                        Log.LogWarning($"Failed the loading of types for assembly {loaded.FullName}");
+                        Log.LogWarning(LocalizedBuildTask.TypeLoadFailed, loaded.FullName);
                         return [];
                     }
                 )
@@ -147,13 +155,13 @@ public class BuildTask : Task
                         )
                             return value;
 
-                        Log.LogWarning($"Failed the attribute check for method {ShortMethodName(method)}");
+                        Log.LogWarning(LocalizedBuildTask.MethodAttributeCheckFailed, ShortMethodName(method));
                         return false;
                     }
                 )
                 .ToArray();
 
-            LogMsg("\nCHECKING VERIFYING METHODS\n");
+            LogMsg($"\n{LocalizedBuildTask.CheckingVerifyingMethods}\n");
 
             foreach (var method in methods)
             {
@@ -166,12 +174,12 @@ public class BuildTask : Task
                     )
                 )
                     throw new InvalidOperationException(
-                        $"Method cannot be async\n\n{longName}\n"
+                        $"{LocalizedBuildTask.MethodCannotBeAsync}\n\n{longName}\n"
                     );
 
                 if (method.ContainsGenericParameters)
                     throw new InvalidOperationException(
-                        $"Method cannot have generic parameters\n\n{longName}\n"
+                        $"{LocalizedBuildTask.MethodCannotBeGeneric}\n\n{longName}\n"
                     );
 
                 if (
@@ -180,26 +188,30 @@ public class BuildTask : Task
                     || method.ReturnType != typeof(void)
                 )
                     throw new FormatException(
-                        $"Method does not have a void (Assembly) signature\n\n{longName}\n"
+                        string.Format(
+                            LocalizedBuildTask.MethodDoesntHaveSignature,
+                            "void (Assembly)"
+                        ) +
+                        $"\n\n{longName}\n"
                     );
 
-                LogMsg($"Checked {ShortMethodName(method)}");
+                LogFormatted(LocalizedBuildTask.CheckedX, ShortMethodName(method));
             }
 
-            LogMsg("\nRUNNING VERIFIERS\n");
+            LogMsg($"\n{LocalizedBuildTask.RunningVerifiers}\n");
 
             foreach (var method in methods)
             {
                 method.Invoke(null, [assemblyToCheck]);
-                LogMsg($"Successfully ran {ShortMethodName(method)}");
+                LogFormatted(LocalizedBuildTask.SuccessfullyRanX, ShortMethodName(method));
             }
 
-            LogMsg("\nRAN ALL VERIFIERS\n");
+            LogMsg($"\n{LocalizedBuildTask.RanAllVerifiers}\n");
         }
         catch (ReflectionTypeLoadException e)
         {
             foreach (var loaderEx in e.LoaderExceptions)
-                Log.LogError($"Loader Error:\n{loaderEx}");
+                Log.LogError($"{LocalizedBuildTask.LoaderError}\n{loaderEx}");
 
             return false;
         }
@@ -256,7 +268,7 @@ public class BuildTask : Task
             }
             catch (Exception ex)
             {
-                Log.LogError($"Resolver Error:\n{ex}");
+                Log.LogError($"{LocalizedBuildTask.ResolverError}\n{ex}");
             }
 
             return null;
@@ -265,6 +277,11 @@ public class BuildTask : Task
         void LogMsg(string message)
         {
             Log.LogMessage(MessageImportance.High, message);
+        }
+
+        void LogFormatted([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object[] args)
+        {
+            Log.LogMessage(MessageImportance.High, string.Format(format, args));
         }
 
         static string LongMethodName(MethodInfo method)

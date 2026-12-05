@@ -1,5 +1,6 @@
 ﻿using System.Collections.Concurrent;
 using TssUtils.Code.Extensions;
+using TssUtils.LocalizedResources;
 
 namespace TssUtils.Code.Classes;
 
@@ -23,7 +24,7 @@ public class InheritChainDepthComparer(Type mustInheritFrom) : IComparer<Type>
         if (!MustInheritFrom.IsAssignableFrom(t))
             throw new InvalidCastException(
                 string.Format(
-                    Localized.InheritChainNotDerivedException,
+                    LocalizedMisc.InheritChainNotDerivedException,
                     t.Format(),
                     MustInheritFrom.Format()
                 )

@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="AssemblyBlacklisted" xml:space="preserve">
+        <value>Assembly {0} is blacklisted. Skipping.</value>
+    </data>
+    <data name="AssemblyLoadFailed" xml:space="preserve">
+        <value>Failed the loading of assembly {0}</value>
+    </data>
+    <data name="AssemblyNameLoadFailed" xml:space="preserve">
+        <value>Failed the load of assembly name for [{0}] {1}</value>
+    </data>
+    <data name="CheckedX" xml:space="preserve">
+        <value>Checked {0}</value>
+    </data>
+    <data name="CheckingVerifyingMethods" xml:space="preserve">
+        <value>CHECKING VERIFYING METHODS</value>
+    </data>
+    <data name="LoaderError" xml:space="preserve">
+        <value>Loader error</value>
+    </data>
+    <data name="MethodAttributeCheckFailed" xml:space="preserve">
+        <value>Failed the attribute check for method {0}</value>
+    </data>
+    <data name="MethodCannotBeAsync" xml:space="preserve">
+        <value>Method cannot be async</value>
+    </data>
+    <data name="MethodCannotBeGeneric" xml:space="preserve">
+        <value>Method cannot have generic parameters</value>
+    </data>
+    <data name="MethodDoesntHaveSignature" xml:space="preserve">
+        <value>Method does not have a {0} signature</value>
+    </data>
+    <data name="RanAllVerifiers" xml:space="preserve">
+        <value>RAN ALL VERIFIERS</value>
+    </data>
+    <data name="ResolverError" xml:space="preserve">
+        <value>Resolver error</value>
+    </data>
+    <data name="RunningVerifiers" xml:space="preserve">
+        <value>RUNNING VERIFIERS</value>
+    </data>
+    <data name="SuccessfullyRanX" xml:space="preserve">
+        <value>Successfully ran {0}</value>
+    </data>
+    <data name="TargetDllNotFound" xml:space="preserve">
+        <value>Target DLL not found: {0}</value>
+    </data>
+    <data name="TypeLoadFailed" xml:space="preserve">
+        <value>Failed the loading of types for assembly {0}</value>
+    </data>
+</root>

@@ -1,0 +1,67 @@
+﻿<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="AssemblyBlacklisted" xml:space="preserve">
+        <value>Assembly {0} jest na czarnej liście. Pomijanie.</value>
+    </data>
+    <data name="AssemblyLoadFailed" xml:space="preserve">
+        <value>Nie udało się załadować assembly {0}</value>
+    </data>
+    <data name="AssemblyNameLoadFailed" xml:space="preserve">
+        <value>Nie udało się wczytać nazwy assembly dla [{0}] {1}</value>
+    </data>
+    <data name="CheckedX" xml:space="preserve">
+        <value>Sprawdzono {0}</value>
+    </data>
+    <data name="CheckingVerifyingMethods" xml:space="preserve">
+        <value>SPRAWDZANIE METOD WERYFIKUJĄCYCH</value>
+    </data>
+    <data name="LoaderError" xml:space="preserve">
+        <value>Błąd ładowania</value>
+    </data>
+    <data name="MethodAttributeCheckFailed" xml:space="preserve">
+        <value>Test atrybutu dla metody {0} nie powiódł się</value>
+    </data>
+    <data name="MethodCannotBeAsync" xml:space="preserve">
+        <value>Metoda nie może być asynchroniczna
+</value>
+    </data>
+    <data name="MethodCannotBeGeneric" xml:space="preserve">
+        <value>Metoda nie może mieć parametrów generycznych</value>
+    </data>
+    <data name="MethodDoesntHaveSignature" xml:space="preserve">
+        <value>Metoda nie posiada sygnatury {0}</value>
+    </data>
+    <data name="RanAllVerifiers" xml:space="preserve">
+        <value>URUCHOMIONO WSZYSTKIE WERYFIKATORY</value>
+    </data>
+    <data name="ResolverError" xml:space="preserve">
+        <value>Błąd resolwera</value>
+    </data>
+    <data name="RunningVerifiers" xml:space="preserve">
+        <value>URUCHAMIANIE WERYFIKATORÓW</value>
+    </data>
+    <data name="SuccessfullyRanX" xml:space="preserve">
+        <value>Pomyślnie uruchomiono {0}</value>
+    </data>
+    <data name="TargetDllNotFound" xml:space="preserve">
+        <value>Nie znaleziono docelowej biblioteki DLL: {0}</value>
+    </data>
+    <data name="TypeLoadFailed" xml:space="preserve">
+        <value>Nie udało się załadować typów dla assembly {0}</value>
+    </data>
+</root>

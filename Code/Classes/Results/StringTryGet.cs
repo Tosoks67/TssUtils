@@ -1,4 +1,6 @@
-﻿namespace TssUtils.Code.Classes.Results;
+﻿using TssUtils.LocalizedResources;
+
+namespace TssUtils.Code.Classes.Results;
 
 public readonly struct StringTryGet : ITryGet<string>
 {
@@ -33,7 +35,7 @@ public readonly struct StringTryGet : ITryGet<string>
         ? field
         : throw new InvalidOperationException(
             string.Format(
-                Localized.XAccessOnSuccessfulY,
+                LocalizedMisc.XAccessOnSuccessfulY,
                 nameof(Exception),
                 nameof(StringTryGet)
             )
@@ -43,7 +45,7 @@ public readonly struct StringTryGet : ITryGet<string>
         ? field
         : throw new InvalidOperationException(
             string.Format(
-                Localized.XAccessOnUnsuccessfulY,
+                LocalizedMisc.XAccessOnUnsuccessfulY,
                 nameof(Value),
                 nameof(StringTryGet)
             )
@@ -56,7 +58,7 @@ public readonly struct StringTryGet : ITryGet<string>
         if (result.Success)
             throw new ArgumentException(
                 string.Format(
-                    Localized.CannotPassSuccessfulXToYAsZCannotBeRetrieved,
+                    LocalizedMisc.CannotPassSuccessfulXToYAsZCannotBeRetrieved,
                     nameof(Result),
                     nameof(StringTryGet),
                     nameof(Value)

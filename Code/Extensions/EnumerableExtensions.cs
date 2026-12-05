@@ -1,12 +1,13 @@
 ﻿using System.Collections.ObjectModel;
 using TssUtils.Code.Classes;
+using TssUtils.LocalizedResources;
 
 namespace TssUtils.Code.Extensions;
 
 public static class EnumerableExtensions
 {
     private static NotSupportedException CollectionReadOnlyEx => new(
-        Localized.CollectionReadOnly
+        LocalizedMisc.CollectionReadOnly
     );
 
     public static IEnumerable<T> Flatten<T>(this IEnumerable<IEnumerable<T>> source)

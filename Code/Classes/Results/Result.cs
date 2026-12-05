@@ -1,4 +1,5 @@
 ﻿using TssUtils.Code.Extensions;
+using TssUtils.LocalizedResources;
 
 namespace TssUtils.Code.Classes.Results;
 
@@ -28,7 +29,7 @@ public readonly struct Result : IResult
         ? field
         : throw new InvalidOperationException(
             string.Format(
-                Localized.XAccessOnSuccessfulY,
+                LocalizedMisc.XAccessOnSuccessfulY,
                 nameof(Exception),
                 nameof(Result)
             )
@@ -52,7 +53,7 @@ public readonly struct Result : IResult
         if (!success)
             throw new InvalidOperationException(
                 string.Format(
-                    Localized.XCannotBeFalseWithoutError,
+                    LocalizedMisc.XCannotBeFalseWithoutError,
                     nameof(Result)
                 )
             );

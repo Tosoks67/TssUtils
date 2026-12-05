@@ -50,28 +50,42 @@
     <!-- nuget refs -->
     <ItemGroup>
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0"/>
-        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.10.1"/>
-        <PackageReference Include="PolySharp" Version="1.16.0">
+        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.12.2" />
+        <PackageReference Include="PolySharp" Version="1.17.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="System.Collections.Immutable" Version="10.0.13"/>
+        <PackageReference Include="System.Collections.Immutable" Version="11.0.0" />
     </ItemGroup>
-    
+
     <ItemGroup>
-        <EmbeddedResource Update="Localized.resx">
+        <EmbeddedResource Update="LocalizedResources/**/*.resx">
+            <WithCulture>false</WithCulture>
+            <LogicalName>TssUtils.LocalizedResources.%(Filename).resources</LogicalName>
+        </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Update="LocalizedResources\LocalizedMisc.resx">
+            <Generator>PublicResXFileCodeGenerator</Generator>
+            <LastGenOutput>LocalizedMisc.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <EmbeddedResource Update="LocalizedResources\LocalizedBuildTask.resx">
             <Generator>ResXFileCodeGenerator</Generator>
-            <LastGenOutput>Localized.Designer.cs</LastGenOutput>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Localized.pl.resx">
-            <DependentUpon>Localized.resx</DependentUpon>
+            <LastGenOutput>LocalizedBuildTask.Designer.cs</LastGenOutput>
         </EmbeddedResource>
     </ItemGroup>
+
     <ItemGroup>
-        <Compile Update="Localized.Designer.cs">
+        <Compile Update="LocalizedResources\LocalizedMisc.Designer.cs">
             <DesignTime>True</DesignTime>
             <AutoGen>True</AutoGen>
-            <DependentUpon>Localized.resx</DependentUpon>
+            <DependentUpon>LocalizedMisc.resx</DependentUpon>
+        </Compile>
+        <Compile Update="LocalizedResources\LocalizedBuildTask.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>LocalizedBuildTask.resx</DependentUpon>
         </Compile>
     </ItemGroup>
 </Project>
