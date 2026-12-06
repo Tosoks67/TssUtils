@@ -38,7 +38,8 @@ namespace TssUtils
                 System.Globalization.CultureInfo culture;
                 try
                 {
-                    culture = ((name == invariantName)) ? (System.Globalization.CultureInfo.InvariantCulture) : (System.Globalization.CultureInfo.GetCultureInfo(name.Substring(prefix.Length, (name.Length - 12))));
+                    culture = ((name == invariantName)) ? (System.Globalization.CultureInfo.InvariantCulture) : (System.Globalization.CultureInfo.GetCultureInfo(name.Substring(prefix.Length, ((name.Length - 10) 
+                                        - prefix.Length))));
                 }
                 catch (System.Globalization.CultureNotFoundException )
                 {
