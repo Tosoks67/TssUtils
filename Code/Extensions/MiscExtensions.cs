@@ -20,9 +20,9 @@ public static class MiscExtensions
                 ? string.Empty
                 : $"[{ex.GetType().Format(static name => name.RemoveSuffix("Exception"))}]: "
         ) +
-        ex.Message
-#if DEBUG
-        + "\n" + ex.StackTrace
-#endif
-    ;
+        ex.Message + (
+            TssUtilsConfig.Debug
+                ? "\n" + ex.StackTrace
+                : string.Empty
+        );
 }
