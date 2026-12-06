@@ -1,4 +1,6 @@
-﻿namespace TssUtils.Code.Extensions;
+﻿using TssUtils.Code.Classes;
+
+namespace TssUtils.Code.Extensions;
 
 public static class MiscExtensions
 {
@@ -25,4 +27,13 @@ public static class MiscExtensions
                 ? "\n" + ex.StackTrace
                 : string.Empty
         );
+
+    extension<T>(IComparer<T> first)
+    {
+        public CombinedComparer<T> ThenBy(IComparer<T> second) =>
+            new(first, second);
+
+        public CombinedComparer<T> ThenBy(Func<T, T, int> func) =>
+            new(first, new DelegateComparer<T>(func));
+    }
 }
