@@ -13,6 +13,11 @@ public static class EnumExtensions
             .GetCustomAttribute<EnumWeightAttribute>()?
             .Weight ?? 0;
 
+        public string[] Aliases => typeof(T)
+            .GetField(value.ToString())?
+            .GetCustomAttribute<EnumAliasAttribute>()?
+            .Aliases.ToArray() ?? [];
+
         public static IEnumerable<T> GetValues() => Enum.GetValues(typeof(T)).Cast<T>();
 
         public IEnumerable<T> GetFlags()

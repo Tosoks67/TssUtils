@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using TssUtils.Code.Classes;
+using TssUtils.Code.Classes.Results;
 using TssUtils.LocalizedResources;
 
 namespace TssUtils.Code.Extensions;
@@ -26,6 +27,18 @@ public static class EnumerableExtensions
         }
 
         public bool ContainsAnyFrom(ICollection<T> other) => enumerable.Any(other.Contains);
+
+        public TryGet<T> FirstShared(ICollection<T> other)
+        {
+            foreach (var item in enumerable)
+                if (other.Contains(item))
+                    return item;
+
+            return string.Format(
+                LocalizedMisc.XNotFound,
+                typeof(T).Format()
+            );
+        }
 
         public void ForEach(Action<T> action)
         {
