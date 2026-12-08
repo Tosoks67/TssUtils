@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!-- general project properties -->
     <PropertyGroup>
         <TargetFramework>net48</TargetFramework>
         <OutputType>Library</OutputType>
@@ -10,7 +11,7 @@
         <LangVersion>preview</LangVersion>
         <PlatformTarget>x64</PlatformTarget>
         <ImplicitUsings>enable</ImplicitUsings>
-        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
         <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
         <Configurations>Release;Debug</Configurations>
@@ -18,6 +19,37 @@
         <WarningLevel>4</WarningLevel>
         <DebugSymbols>true</DebugSymbols>
         <DebugType>embedded</DebugType>
+    </PropertyGroup>
+
+    <!--todo the nuget package shit-->
+
+    <!-- NuGet package properties -->
+    <PropertyGroup>
+        <PackageIcon>logo.png</PackageIcon>
+        <PackageId>Tosoks67.TssUtils</PackageId>
+        <Version>1.0.0</Version>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+        <Deterministic>true</Deterministic>
+        <Title>Tosoks67's Utilities</Title>
+        <Authors>Tosoks67</Authors>
+        <PackageTags>tssutils utils utilities</PackageTags>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageProjectUrl>https://github.com/Tosoks67/TssUtils</PackageProjectUrl>
+        <Copyright>Copyright © Tosoks67 2026</Copyright>
+        <RepositoryType>git</RepositoryType>
+        <RepositoryUrl>$(PackageProjectUrl)</RepositoryUrl>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <Description>Provides many useful utilities like verifying methods, enum aliases etc.</Description>
+    </PropertyGroup>
+
+    <!-- AssemblyInfo -->
+    <PropertyGroup>
+        <Company>$(Authors)</Company>
+        <FileVersion>$(Version)</FileVersion>
+        <Product>TssUtils</Product>
+        <AssemblyTitle>TssUtils</AssemblyTitle>
+        <AssemblyVersion>$(Version)</AssemblyVersion>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -50,12 +82,12 @@
     <!-- nuget refs -->
     <ItemGroup>
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0"/>
-        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.12.2" />
+        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.12.2"/>
         <PackageReference Include="PolySharp" Version="1.17.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="System.Collections.Immutable" Version="11.0.0" />
+        <PackageReference Include="System.Collections.Immutable" Version="11.0.0"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -87,5 +119,9 @@
             <AutoGen>True</AutoGen>
             <DependentUpon>LocalizedBuildTask.resx</DependentUpon>
         </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="logo.png" Pack="true" PackagePath="\"/>
     </ItemGroup>
 </Project>

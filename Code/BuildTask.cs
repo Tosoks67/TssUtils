@@ -28,7 +28,12 @@ public class BuildTask : Task
 
         try
         {
-            BlacklistedAssemblyNames.ModifyAll(static str => str.Trim());
+            BlacklistedAssemblyNames =
+            [
+                .. BlacklistedAssemblyNames
+                    .Select(static str => str.Trim())
+                    .Where(static str => !str.IsEmptyOrWhitespace())
+            ];
 
             outputAssemblyNames =
             [
