@@ -18,9 +18,8 @@ jobs:
             - uses: actions/setup-dotnet@v6
               with:
                   dotnet-version: "10.0.x"
-            - run: >
-                  dotnet build -c Release
-                  dotnet pack ./TssUtils.csproj -c Release -o ./artifacts
+            - run: dotnet build -c Release
+            - run: dotnet pack ./TssUtils.csproj -c Release -o ./artifacts
             - uses: actions/upload-artifact@v7
               with:
                   name: TssUtils-package
