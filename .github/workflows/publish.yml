@@ -49,7 +49,7 @@ jobs:
                   $packages = Get-ChildItem "./artifacts/*.nupkg"
 
                   if (-not $packages) {
-                  throw "No NuGet packages found in ./artifacts!"
+                    throw "No NuGet packages found in ./artifacts!"
                   }
 
                   foreach ($package in $packages) {
