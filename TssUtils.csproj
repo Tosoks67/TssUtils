@@ -21,8 +21,6 @@
         <DebugType>embedded</DebugType>
     </PropertyGroup>
 
-    <!--todo the nuget package shit-->
-
     <!-- NuGet package properties -->
     <PropertyGroup>
         <PackageIcon>logo.png</PackageIcon>
