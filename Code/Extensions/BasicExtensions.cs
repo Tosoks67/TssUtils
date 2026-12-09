@@ -2,6 +2,46 @@
 
 public static class BasicExtensions
 {
+    extension(byte num)
+    {
+        public bool IsInRange(byte minInclusive, byte maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
+    extension(sbyte num)
+    {
+        public bool IsInRange(sbyte minInclusive, sbyte maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
+    extension(short num)
+    {
+        public bool IsInRange(short minInclusive, short maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
+    extension(ushort num)
+    {
+        public bool IsInRange(ushort minInclusive, ushort maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
     extension(int num)
     {
         public bool IsInRange(int minInclusive, int maxInclusive)
@@ -12,9 +52,49 @@ public static class BasicExtensions
         }
     }
 
+    extension(uint num)
+    {
+        public bool IsInRange(uint minInclusive, uint maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
+    extension(long num)
+    {
+        public bool IsInRange(long minInclusive, long maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
+    extension(ulong num)
+    {
+        public bool IsInRange(ulong minInclusive, ulong maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
     extension(float num)
     {
         public bool IsInRange(float minInclusive, float maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
+    extension(double num)
+    {
+        public bool IsInRange(double minInclusive, double maxInclusive)
         {
             if (minInclusive > maxInclusive)
                 return maxInclusive <= num && num <= minInclusive;
