@@ -102,6 +102,16 @@ public static class BasicExtensions
         }
     }
 
+    extension(decimal num)
+    {
+        public bool IsInRange(decimal minInclusive, decimal maxInclusive)
+        {
+            if (minInclusive > maxInclusive)
+                return maxInclusive <= num && num <= minInclusive;
+            return minInclusive <= num && num <= maxInclusive;
+        }
+    }
+
     extension(string str)
     {
         public string Repeat(int count) => string.Concat(Enumerable.Repeat(str, count));
