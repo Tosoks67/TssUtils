@@ -261,8 +261,14 @@ public static class EnumerableExtensions
             .Select(static x => x ?? throw new Exception()); // the throw is impossible and is just to shut the IDE up
     }
 
-    public static SortedList<T> ToSortedList<T>(this List<T> list, IComparer<T>? comparer = null) =>
-        new(list, comparer!);
+    extension<T>(List<T> list)
+    {
+        public SortedList<T> ToSortedList(IComparer<T>? comparer = null) =>
+            new(list, comparer!);
+
+        public IEnumerable<T> AsReversed() => ((IEnumerable<T>)list).Reverse();
+    }
+
 
     public static Dictionary<TKey, TValue> ToDictionary<TKey, TValue>(
         this IEnumerable<KeyValuePair<TKey, TValue>> enumerable)
