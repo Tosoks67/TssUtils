@@ -45,8 +45,8 @@ does not inherit from the required type
     <data name="XCannotBeFalseWithoutError" xml:space="preserve">
         <value>{0} cannot be false without an error message</value>
     </data>
-    <data name="XNotFound" xml:space="preserve">
-        <value>{0} not found</value>
+    <data name="XNamedYNotFound" xml:space="preserve">
+        <value>{0} named "{1}" not found</value>
     </data>
     <data name="XEnumsYAndZShareSameAliasA" xml:space="preserve">
         <value>Values of enum type
@@ -57,5 +57,8 @@ and
 {2}
 share the same alias:
 {3}</value>
+    </data>
+    <data name="NoMatchFound" xml:space="preserve">
+        <value>No match found</value>
     </data>
 </root>

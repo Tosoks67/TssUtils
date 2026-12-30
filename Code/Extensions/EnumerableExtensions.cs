@@ -34,10 +34,7 @@ public static class EnumerableExtensions
                 if (other.Contains(item))
                     return item;
 
-            return string.Format(
-                LocalizedMisc.XNotFound,
-                typeof(T).Format()
-            );
+            return LocalizedMisc.NoMatchFound;
         }
 
         public void ForEach(Action<T> action)

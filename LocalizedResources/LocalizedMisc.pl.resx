@@ -36,8 +36,8 @@ nie dziedziczy od wymaganego typu
     <data name="XCannotBeFalseWithoutError" xml:space="preserve">
         <value>{0} nie może być false bez komunikatu o błędzie</value>
     </data>
-    <data name="XNotFound" xml:space="preserve">
-        <value>Nie znaleziono {0}</value>
+    <data name="XNamedYNotFound" xml:space="preserve">
+        <value>{0} o nazwie "{1}" nie znaleziony</value>
     </data>
     <data name="XEnumsYAndZShareSameAliasA" xml:space="preserve">
         <value>Wartości enumeracji
@@ -48,5 +48,8 @@ i
 {2}
 używają tego samego aliasu:
 {3}</value>
+    </data>
+    <data name="NoMatchFound" xml:space="preserve">
+        <value>Nie znaleziono dopasowania</value>
     </data>
 </root>

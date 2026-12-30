@@ -105,6 +105,17 @@ namespace TssUtils.LocalizedResources
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to No match found.
+        /// </summary>
+        public static string NoMatchFound
+        {
+            get
+            {
+                return ResourceManager.GetString("NoMatchFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Tried getting {0} on a successful {1}.
         /// </summary>
         public static string XAccessOnSuccessfulY
@@ -156,13 +167,13 @@ namespace TssUtils.LocalizedResources
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to {0} not found.
+        ///     Looks up a localized string similar to {0} named &quot;{1}&quot; not found.
         /// </summary>
-        public static string XNotFound
+        public static string XNamedYNotFound
         {
             get
             {
-                return ResourceManager.GetString("XNotFound", resourceCulture);
+                return ResourceManager.GetString("XNamedYNotFound", resourceCulture);
             }
         }
     }
