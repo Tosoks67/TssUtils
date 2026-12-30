@@ -1,6 +1,8 @@
 ﻿using System.ComponentModel;
 using System.Reflection;
 using TssUtils.Code.Classes;
+using TssUtils.Code.Classes.Results;
+using TssUtils.LocalizedResources;
 
 namespace TssUtils.Code.Extensions;
 
@@ -17,6 +19,28 @@ public static class EnumExtensions
             .GetField(value.ToString())?
             .GetCustomAttribute<EnumAliasAttribute>()?
             .Aliases.ToArray() ?? [];
+
+        public static TryGet<T> TryGet(string str, bool ignoreCase = true, bool checkAliases = true)
+        {
+            if (Enum.TryParse(str, ignoreCase, out T result))
+                return result;
+
+            if (
+                checkAliases
+                && GetValues<T>()
+                    .FirstOrNullable(flag =>
+                        flag.Aliases.Contains(
+                            str,
+                            ignoreCase
+                                ? StringComparer.OrdinalIgnoreCase
+                                : StringComparer.Ordinal
+                        )
+                    ) is { } aliased
+            )
+                return aliased;
+
+            return string.Format(LocalizedMisc.XNamedYNotFound, typeof(T).Format(), str);
+        }
 
         public static IEnumerable<T> GetValues() => Enum.GetValues(typeof(T)).Cast<T>();
 
