@@ -22,12 +22,13 @@ public static class EnumExtensions
 
         public IEnumerable<T> GetFlags()
         {
-            if (value.Equals(default(T)))
-                return [];
-
-            return GetValues<T>()
-                .Where(static flag => !flag.Equals(default(T)))
-                .Where(flag => value.HasFlag(flag));
+            return value.Equals(default(T))
+                ? []
+                : GetValues<T>()
+                    .Where(flag =>
+                        !flag.Equals(default(T))
+                        && value.HasFlag(flag)
+                    );
         }
     }
 

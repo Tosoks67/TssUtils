@@ -108,8 +108,7 @@ public class BuildTask : Task
                                 .GetAssemblies()
                                 .FirstOrDefault(loaded =>
                                     loaded.GetName().Name == tuple.Name.Name
-                                )
-                            is { } foundAssembly
+                                ) is { } foundAssembly
                         )
                             return foundAssembly;
 
@@ -248,8 +247,7 @@ public class BuildTask : Task
                         .GetAssemblies()
                         .FirstOrDefault(assembly =>
                             assembly.GetName().Name == nameObj.Name
-                        )
-                    is { } foundLoaded
+                        ) is { } foundLoaded
                 )
                     return foundLoaded;
 
@@ -257,8 +255,7 @@ public class BuildTask : Task
                     outputAssemblyNames
                         .FirstOrNullable(tuple =>
                             tuple.Name.Name == nameObj.Name
-                        )
-                    is { } foundOutputTuple
+                        ) is { } foundOutputTuple
                 )
                     return Assembly.LoadFrom(foundOutputTuple.FullPath);
 
@@ -266,8 +263,7 @@ public class BuildTask : Task
                     referenceAssemblyNames
                         .FirstOrNullable(tuple =>
                             tuple.Name.Name == nameObj.Name
-                        )
-                    is { } foundReferenceTuple
+                        ) is { } foundReferenceTuple
                 )
                     return Assembly.LoadFrom(foundReferenceTuple.FullPath);
             }
