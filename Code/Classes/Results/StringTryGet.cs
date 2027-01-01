@@ -51,6 +51,18 @@ public readonly struct StringTryGet : ITryGet<string>
             )
         );
 
+    public static StringTryGet RunSafe(Func<string> func)
+    {
+        try
+        {
+            return func();
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+
     public static implicit operator StringTryGet(string value) => new(value);
 
     public static implicit operator StringTryGet(Result result)
