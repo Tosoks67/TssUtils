@@ -19,6 +19,8 @@
         <WarningLevel>4</WarningLevel>
         <DebugSymbols>true</DebugSymbols>
         <DebugType>embedded</DebugType>
+        <DefineConstants>TRACE;HAVE_NULLABLE_ATTRIBUTES;JETBRAINS_ANNOTATIONS</DefineConstants>
+        <OutputPath>bin\$(Configuration)\</OutputPath>
     </PropertyGroup>
 
     <!-- NuGet package properties -->
@@ -50,20 +52,13 @@
         <AssemblyVersion>$(Version)</AssemblyVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <PropertyGroup Condition="'$(Configuration)'=='Debug'">
         <Optimize>false</Optimize>
-        <DefineConstants>DEBUG;TRACE;HAVE_NULLABLE_ATTRIBUTES</DefineConstants>
-        <OutputPath>bin\Debug\</OutputPath>
+        <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <PropertyGroup Condition="'$(Configuration)'=='Release'">
         <Optimize>true</Optimize>
-        <DefineConstants>TRACE;HAVE_NULLABLE_ATTRIBUTES</DefineConstants>
-        <OutputPath>bin\Release\</OutputPath>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <DefineConstants>$(DefineConstants);JETBRAINS_ANNOTATIONS</DefineConstants>
     </PropertyGroup>
 
     <!-- QoL moving the dll -->
@@ -71,13 +66,7 @@
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TSSUTILS_COPY_TO)" Condition="'$(TSSUTILS_COPY_TO)' != ''"/>
     </Target>
 
-    <!-- ignore warnings about mismatch between versions of core libs
-        and unreachable code because compiler is stupid -->
-    <PropertyGroup>
-        <NoWarn>$(NoWarn);MSB3277;CS0162</NoWarn>
-    </PropertyGroup>
-
-    <!-- nuget refs -->
+    <!-- NuGet dependencies -->
     <ItemGroup>
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="all"/>
         <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.12.2"/>
