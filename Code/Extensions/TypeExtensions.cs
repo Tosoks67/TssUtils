@@ -1,10 +1,34 @@
 ﻿using System.Collections.Immutable;
 using System.Reflection;
+using System.Text;
 
 namespace TssUtils.Code.Extensions;
 
 public static class TypeExtensions
 {
+    private static readonly ImmutableDictionary<string, string> BuiltinTypeKeywords =
+        ImmutableDictionary.CreateRange(
+            new Dictionary<string, string>
+            {
+                [typeof(void).Name] = "void",
+                [nameof(Boolean)] = "bool",
+                [nameof(Byte)] = "byte",
+                [nameof(SByte)] = "sbyte",
+                [nameof(Int16)] = "short",
+                [nameof(UInt16)] = "ushort",
+                [nameof(Int32)] = "int",
+                [nameof(UInt32)] = "uint",
+                [nameof(Int64)] = "long",
+                [nameof(UInt64)] = "ulong",
+                [nameof(Single)] = "float",
+                [nameof(Double)] = "double",
+                [nameof(Decimal)] = "decimal",
+                [nameof(Char)] = "char",
+                [nameof(String)] = "string",
+                [nameof(Object)] = "object",
+                [nameof(IntPtr)] = "nint",
+                [nameof(UIntPtr)] = "nuint"
+            }
         );
 
     extension(Type type)
@@ -39,27 +63,118 @@ public static class TypeExtensions
 
         public bool IsNumericType => type.IsFloatingPointType || type.IsIntegerType;
 
+        /// <summary>
+        ///     Formats the name of a type, including its generic arguments
+        /// </summary>
+        /// <param name="formatter">
+        ///     Name formatter to apply to every type name (just the names, not the whole thing).
+        ///     If <see langword="null" />, type names are left unchanged.
+        ///     The formatter also runs on generic parameter names
+        /// </param>
+        /// <returns>
+        ///     The formatted representation of the type.
+        /// </returns>
+        /// <remarks>
+        ///     For types with C# keyword aliases, the corresponding keyword is used
+        ///     instead of the actual type name (e.g. <c>nuint</c> instead of
+        ///     <c>UIntPtr</c> or <c>ulong</c> instead of <c>UInt64</c>).
+        ///     Nested types are supported, including nested generic types;
+        ///     their declaring types are formatted recursively.
+        ///     This method supports pointer, array and by-ref types
+        ///     including combinations of those.
+        ///     It doesn't support function pointer types due to framework limitations
+        /// </remarks>
+        /// <example>
+        ///     <code>
+        ///         typeof(Dictionary&lt;string, int&gt;).Format(); // "Dictionary&lt;string, int&gt;"
+        ///         typeof(List&lt;IntPtr&gt;).Format(name => name.ToUpper()); // "LIST&lt;NINT&gt;"
+        ///         typeof(Int16).Format(); // "short"
+        ///         typeof(Dictionary&lt;UIntPtr, Object&gt;.KeyCollection).Format(); // "Dictionary&lt;nuint, object&gt;.KeyCollection"
+        ///     </code>
+        /// </example>
         public string Format(Func<string, string>? formatter = null)
         {
             formatter ??= static name => name;
+            var builder = new StringBuilder();
 
+            type.FormatInner(formatter, builder);
+
+            return builder.ToString();
+        }
+
+        private void FormatInner(Func<string, string> formatter, StringBuilder builder)
+        {
             var result = type.Name;
 
-            if (!type.IsGenericType)
-                return formatter(result);
+            if (type.IsGenericParameter)
+            {
+                builder.Append(formatter(result));
+                return;
+            }
 
-            var tick = result.IndexOf('`');
+            var tickIdx = result.IndexOf('`');
+            var pureNameIdx = result.IndexOfAny(stackalloc char[] { '[', '*', '&' });
 
-            if (tick >= 0)
-                result = result[..tick];
+            if (tickIdx >= 0)
+            {
+                result = result[..tickIdx] + (
+                    pureNameIdx >= 0
+                        ? result[pureNameIdx..]
+                        : string.Empty
+                );
 
-            return $"{formatter(result)}<" +
-                   type.GetGenericArguments()
-                       .Select(static arg =>
-                           arg.Format()
-                       )
-                       .JoinStrings() +
-                   ">";
+                pureNameIdx = tickIdx;
+            }
+
+            if (pureNameIdx < 0)
+                pureNameIdx = result.Length;
+
+            var pureName = result[..pureNameIdx];
+            var typeSuffix = result[pureNameIdx..];
+
+            result = BuiltinTypeKeywords.GetValueOrDefault(
+                pureName,
+                pureName
+            );
+
+            var genericArguments = type
+                .GetGenericArguments()
+                .AsSpan();
+            var declaringType = type.DeclaringType;
+            var inheritedCount = 0;
+
+            if (declaringType is not null)
+            {
+                inheritedCount = declaringType.GetGenericArguments().Length;
+                (
+                    declaringType.IsGenericTypeDefinition
+                        ? declaringType.MakeGenericType([.. genericArguments[..inheritedCount]])
+                        : declaringType
+                ).FormatInner(formatter, builder);
+                builder.Append('.');
+            }
+
+            builder.Append(formatter(result));
+
+            var ownArgs = genericArguments[inheritedCount..];
+            if (ownArgs.IsEmpty)
+            {
+                builder.Append(typeSuffix);
+                return;
+            }
+
+            builder.Append('<');
+
+            for (var i = 0; i < ownArgs.Length; i++)
+            {
+                if (i is not 0)
+                    builder.Append(", ");
+
+                ownArgs[i].FormatInner(formatter, builder);
+            }
+
+            builder.Append('>');
+            builder.Append(typeSuffix);
         }
 
         /// <summary>
