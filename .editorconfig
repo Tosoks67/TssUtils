@@ -1,2 +1,5 @@
-[*.cs]
-resharper_csharp_insert_final_newline = true
+[*]
+insert_final_newline = true
+
+[{*.xaml,*.xml,*.csproj}]
+ij_xml_space_inside_empty_tag = true

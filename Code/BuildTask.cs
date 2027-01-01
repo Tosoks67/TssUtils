@@ -186,6 +186,10 @@ public class BuildTask : Task
                         $"{LocalizedBuildTask.MethodCannotBeGeneric}\n\n{longName}\n"
                     );
 
+                /*
+                 TODO change verifying methods to either have void (Assembly, Assembly[]) or void (Assembly[])
+                 to allow checking either all referenced assemblies or only non-blacklisted
+                */
                 if (
                     method.GetParameters().Length is not 1
                     || method.GetParameters()[0].ParameterType != typeof(Assembly)

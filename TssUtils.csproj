@@ -63,18 +63,19 @@
 
     <!-- QoL moving the dll -->
     <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TSSUTILS_COPY_TO)" Condition="'$(TSSUTILS_COPY_TO)' != ''"/>
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TSSUTILS_COPY_TO)"
+              Condition="'$(TSSUTILS_COPY_TO)' != ''" />
     </Target>
 
     <!-- NuGet dependencies -->
     <ItemGroup>
-        <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="all"/>
-        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.12.2"/>
+        <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.12.2" />
         <PackageReference Include="PolySharp" Version="1.17.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="System.Collections.Immutable" Version="11.0.0"/>
+        <PackageReference Include="System.Collections.Immutable" Version="11.0.0" />
     </ItemGroup>
 
     <ItemGroup>
@@ -109,6 +110,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <None Include="logo.png" Pack="true" PackagePath="\"/>
+        <None Include="logo.png" Pack="true" PackagePath="\" />
     </ItemGroup>
 </Project>
