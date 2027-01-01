@@ -2,7 +2,7 @@
 
 namespace TssUtils.Code.Classes;
 
-public class SortedList<T>(List<T> list, IComparer<T> comparer) : IList<T>
+public class SortedList<T>(List<T> list, IComparer<T>? comparer) : IList<T>
 {
     public SortedList(IComparer<T> comparer) : this([], comparer)
     {

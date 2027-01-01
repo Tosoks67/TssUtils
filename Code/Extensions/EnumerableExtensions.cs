@@ -123,6 +123,33 @@ public static partial class EnumerableExtensions
                 collection.Add(item);
         }
 
+        /// <summary>
+        ///     Replaces <paramref name="collection" />'s contents with <paramref name="enumerable" />'s items
+        /// </summary>
+        /// <param name="enumerable">
+        ///     the enumerable to replace the contents of <paramref name="collection" /> with
+        /// </param>
+        /// <remarks>
+        ///     if <paramref name="collection" /> is an <see cref="Array" />, there are 2 edge cases worth noting:
+        ///     <list type="bullet">
+        ///         <item>
+        ///             <description>
+        ///                 <paramref name="collection" /> is larger than <paramref name="enumerable" />:
+        ///                 the rest gets filled with <c>default(T)</c>
+        ///             </description>
+        ///         </item>
+        ///         <item>
+        ///             <description>
+        ///                 <paramref name="collection" /> is smaller than <paramref name="enumerable" />:
+        ///                 enumeration of <paramref name="enumerable" /> stops after reading <c>array.Length</c>
+        ///                 elements and the rest isn't enumerated
+        ///             </description>
+        ///         </item>
+        ///     </list>
+        /// </remarks>
+        /// <exception cref="NotSupportedException">
+        ///     if <paramref name="collection" /> is read-only
+        /// </exception>
         public void ReplaceWith(IEnumerable<T> enumerable)
         {
             if (collection is T[] array)
@@ -171,13 +198,13 @@ public static partial class EnumerableExtensions
     {
         return enumerable
             .Where(static x => x.HasValue)
-            .Select(static x => x ?? throw new Exception()); // the throw is impossible and is just to shut the IDE up
+            .Select(static x => x.GetValueOrDefault());
     }
 
     extension<T>(List<T> list)
     {
         public SortedList<T> ToSortedList(IComparer<T>? comparer = null) =>
-            new(list, comparer!);
+            new(list, comparer);
 
         public IEnumerable<T> AsReversed() => ((IEnumerable<T>)list).Reverse();
     }
@@ -204,8 +231,11 @@ public static partial class EnumerableExtensions
 
         public void ReplaceWith(IDictionary<TKey, TValue> newDict)
         {
+            // materialize to prevent dict and newDict being the same or sharing the same collection
+            var items = newDict.ToArray();
+
             dict.Clear();
-            foreach (var kvp in newDict)
+            foreach (var kvp in items)
                 dict.Add(kvp.Key, kvp.Value);
         }
 
@@ -287,25 +317,21 @@ public static partial class EnumerableExtensions
         public T? SingleOrNullable(Func<T, bool> predicate)
         {
             T? result = null;
-            var matches = 0L;
+
             foreach (var item in enumerable)
             {
-                if (!predicate(item)) continue;
+                if (!predicate(item))
+                    continue;
+
+                if (result.HasValue)
+                    throw new InvalidOperationException(
+                        LocalizedMisc.SequenceContainsMoreThanOneMatchingElement
+                    );
+
                 result = item;
-                checked
-                {
-                    ++matches;
-                }
             }
 
-            return matches switch
-            {
-                0L => null,
-                1 => result,
-                _ => throw new InvalidOperationException(
-                    LocalizedMisc.SequenceContainsMoreThanOneMatchingElement
-                )
-            };
+            return result;
         }
     }
 }
