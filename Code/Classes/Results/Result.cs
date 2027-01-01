@@ -44,10 +44,11 @@ public readonly struct Result : IResult
         }
         catch (Exception ex)
         {
-            return ex.ToString();
+            return ex;
         }
     }
 
+    // ReSharper disable once ParameterOnlyUsedForPreconditionCheck.Global
     public static implicit operator Result(bool success)
     {
         if (!success)
