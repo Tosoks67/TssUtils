@@ -116,18 +116,56 @@ public static class BasicExtensions
 
     extension(string str)
     {
+        /// <summary>
+        ///     Repeats <paramref name="str" /> <paramref name="count" /> times
+        /// </summary>
+        /// <param name="count">The number of repetitions.</param>
+        /// <returns><paramref name="str" /> repeated <paramref name="count" /> times</returns>
+        /// <example>
+        ///     <code>
+        ///         "* *".Repeat(3); // "* ** ** *"
+        ///     </code>
+        /// </example>
         public string Repeat(int count) => string.Concat(Enumerable.Repeat(str, count));
 
+        /// <summary>
+        ///     Removes <paramref name="suffix" /> from <paramref name="str" />'s end if present
+        /// </summary>
+        /// <param name="suffix">The suffix to remove</param>
+        /// <returns>
+        ///     <paramref name="str" /> without the trailing suffix if found at the end, otherwise <paramref name="str" />
+        /// </returns>
         public string RemoveSuffix(string suffix) =>
             str.EndsWith(suffix, StringComparison.Ordinal)
                 ? str[..^suffix.Length]
                 : str;
 
+        /// <summary>
+        ///     Removes <paramref name="prefix" /> from <paramref name="str" />'s beginning if present
+        /// </summary>
+        /// <param name="prefix">The prefix to remove</param>
+        /// <returns>
+        ///     <paramref name="str" /> without the leading prefix if found at the beginning, otherwise <paramref name="str" />
+        /// </returns>
         public string RemovePrefix(string prefix) =>
             str.StartsWith(prefix, StringComparison.Ordinal)
                 ? str[prefix.Length..]
                 : str;
 
+        /// <summary>
+        ///     Converts camelCase and PascalCase strings into space-separated words
+        /// </summary>
+        /// <param name="lowercase">
+        ///     Whether to lowercase the first character of each word instead of uppercasing it
+        /// </param>
+        /// <returns>The converted string with spaces separating its words</returns>
+        /// <example>
+        ///     <code>
+        ///         "helloWorld".ToSpaced(); // "Hello World"
+        ///         "HelloWorld".ToSpaced(true); // "hello world"
+        ///         "first12Chars".ToSpaced(); // "First 12 Chars"
+        ///     </code>
+        /// </example>
         public string ToSpaced(bool lowercase = false)
         {
             if (str.IsEmpty())
@@ -180,6 +218,19 @@ public static class BasicExtensions
         /// <returns>The string without any non-uppercase letters</returns>
         public string OnlyUppercase() => string.Concat(str.Where(char.IsUpper));
 
+        /// <summary>
+        ///     Extracts the initials of the first specified number of words
+        /// </summary>
+        /// <param name="amount">The maximum number of initials to retrieve</param>
+        /// <returns>The uppercase initials concatenated into a single string</returns>
+        /// <example>
+        ///     <code>
+        ///         "John Doe".GetInitials(); // "JD"
+        ///         "john michael doe".GetInitials(3); // "JMD"
+        ///         "Hello World".GetInitials(1); // "H"
+        ///         "Hello World".GetInitials(0); // ""
+        ///     </code>
+        /// </example>
         public string GetInitials(int amount = 2)
         {
             if (amount <= 0 || str.IsEmpty())
@@ -193,6 +244,16 @@ public static class BasicExtensions
             );
         }
 
+        /// <summary>
+        ///     Replaces every occurence of a character from
+        ///     <paramref name="charsToReplace" /> with <paramref name="charToReplaceWith" />
+        /// </summary>
+        /// <param name="charsToReplace">The characters to replace</param>
+        /// <param name="charToReplaceWith">The character to replace matching characters with</param>
+        /// <returns>
+        ///     <paramref name="str" /> with all matching characters replaced by
+        ///     <paramref name="charToReplaceWith" />
+        /// </returns>
         public string Replace(HashSet<char> charsToReplace, char charToReplaceWith)
         {
             return string.Concat(
@@ -204,6 +265,22 @@ public static class BasicExtensions
             );
         }
 
+        /// <summary>
+        ///     Limits the length of <paramref name="str" /> to <paramref name="limit" /> characters.
+        ///     If the resulting string ends with a high surrogate, that character is removed
+        ///     to prevent splitting a surrogate pair.
+        /// </summary>
+        /// <param name="limit">The maximum length of the resulting string</param>
+        /// <returns>
+        ///     The limited string, or <paramref name="str" /> if its length didn't exceed <paramref name="limit" />
+        /// </returns>
+        /// <remarks>
+        ///     This method also allocates a new string if the length didn't exceed <paramref name="limit" />
+        ///     but the last character was a high surrogate
+        /// </remarks>
+        /// <exception cref="ArgumentOutOfRangeException">
+        ///     If <paramref name="limit" /> is negative
+        /// </exception>
         public string Limit(int limit)
         {
             var result = str[..Math.Min(limit, str.Length)];
