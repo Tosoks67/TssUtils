@@ -61,4 +61,13 @@ share the same alias:
     <data name="NoMatchFound" xml:space="preserve">
         <value>No match found</value>
     </data>
+    <data name="SequenceContainsMoreThanOneElement" xml:space="preserve">
+        <value>Sequence contains more than one element</value>
+    </data>
+    <data name="SequenceContainsMoreThanOneMatchingElement" xml:space="preserve">
+        <value>Sequence contains more than one matching element</value>
+    </data>
+    <data name="SequenceContainsNoElements" xml:space="preserve">
+        <value>Sequence contains no elements</value>
+    </data>
 </root>

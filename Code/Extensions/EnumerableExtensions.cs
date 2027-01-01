@@ -1,14 +1,21 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using TssUtils.Code.Classes;
 using TssUtils.Code.Classes.Results;
 using TssUtils.LocalizedResources;
 
 namespace TssUtils.Code.Extensions;
 
-public static class EnumerableExtensions
+[SuppressMessage("ReSharper", "MemberCanBePrivate.Global")]
+[SuppressMessage("ReSharper", "UnusedMember.Global")]
+public static partial class EnumerableExtensions
 {
     private static NotSupportedException CollectionReadOnlyEx => new(
         LocalizedMisc.CollectionReadOnly
+    );
+
+    private static InvalidOperationException SequenceNoElementsEx => new(
+        LocalizedMisc.SequenceContainsNoElements
     );
 
     public static IEnumerable<T> Flatten<T>(this IEnumerable<IEnumerable<T>> source)
@@ -88,13 +95,6 @@ public static class EnumerableExtensions
             if (shouldAdd)
                 yield return item;
         }
-
-        public byte Sum(Func<T, byte> selector) => enumerable.Select(selector).Sum();
-        public sbyte Sum(Func<T, sbyte> selector) => enumerable.Select(selector).Sum();
-        public short Sum(Func<T, short> selector) => enumerable.Select(selector).Sum();
-        public ushort Sum(Func<T, ushort> selector) => enumerable.Select(selector).Sum();
-        public uint Sum(Func<T, uint> selector) => enumerable.Select(selector).Sum();
-        public ulong Sum(Func<T, ulong> selector) => enumerable.Select(selector).Sum();
     }
 
     extension<T>(ICollection<T> collection)
@@ -158,90 +158,6 @@ public static class EnumerableExtensions
         }
     }
 
-    public static byte Sum(this IEnumerable<byte> source)
-    {
-        if (source == null)
-            throw new ArgumentNullException(nameof(source));
-        byte num1 = 0;
-        foreach (var num2 in source)
-            checked
-            {
-                num1 += num2;
-            }
-
-        return num1;
-    }
-
-    public static sbyte Sum(this IEnumerable<sbyte> source)
-    {
-        if (source == null)
-            throw new ArgumentNullException(nameof(source));
-        sbyte num1 = 0;
-        foreach (var num2 in source)
-            checked
-            {
-                num1 += num2;
-            }
-
-        return num1;
-    }
-
-    public static short Sum(this IEnumerable<short> source)
-    {
-        if (source == null)
-            throw new ArgumentNullException(nameof(source));
-        short num1 = 0;
-        foreach (var num2 in source)
-            checked
-            {
-                num1 += num2;
-            }
-
-        return num1;
-    }
-
-    public static ushort Sum(this IEnumerable<ushort> source)
-    {
-        if (source == null)
-            throw new ArgumentNullException(nameof(source));
-        ushort num1 = 0;
-        foreach (var num2 in source)
-            checked
-            {
-                num1 += num2;
-            }
-
-        return num1;
-    }
-
-    public static uint Sum(this IEnumerable<uint> source)
-    {
-        if (source == null)
-            throw new ArgumentNullException(nameof(source));
-        uint num1 = 0;
-        foreach (var num2 in source)
-            checked
-            {
-                num1 += num2;
-            }
-
-        return num1;
-    }
-
-    public static ulong Sum(this IEnumerable<ulong> source)
-    {
-        if (source == null)
-            throw new ArgumentNullException(nameof(source));
-        ulong num1 = 0;
-        foreach (var num2 in source)
-            checked
-            {
-                num1 += num2;
-            }
-
-        return num1;
-    }
-
     public static IEnumerable<T> RemoveNulls<T>(this IEnumerable<T?> enumerable)
         where T : class
     {
@@ -265,7 +181,6 @@ public static class EnumerableExtensions
 
         public IEnumerable<T> AsReversed() => ((IEnumerable<T>)list).Reverse();
     }
-
 
     public static Dictionary<TKey, TValue> ToDictionary<TKey, TValue>(
         this IEnumerable<KeyValuePair<TKey, TValue>> enumerable)
@@ -342,6 +257,55 @@ public static class EnumerableExtensions
                     result = item;
 
             return result;
+        }
+
+        public T? SingleOrNullable()
+        {
+            if (enumerable is IList<T> list)
+            {
+                switch (list.Count)
+                {
+                    case 0: return null;
+                    case 1: return list[0];
+                }
+            }
+            else
+            {
+                using var enumerator = enumerable.GetEnumerator();
+                if (!enumerator.MoveNext())
+                    return null;
+                var current = enumerator.Current;
+                if (!enumerator.MoveNext())
+                    return current;
+            }
+
+            throw new InvalidOperationException(
+                LocalizedMisc.SequenceContainsMoreThanOneElement
+            );
+        }
+
+        public T? SingleOrNullable(Func<T, bool> predicate)
+        {
+            T? result = null;
+            var matches = 0L;
+            foreach (var item in enumerable)
+            {
+                if (!predicate(item)) continue;
+                result = item;
+                checked
+                {
+                    ++matches;
+                }
+            }
+
+            return matches switch
+            {
+                0L => null,
+                1 => result,
+                _ => throw new InvalidOperationException(
+                    LocalizedMisc.SequenceContainsMoreThanOneMatchingElement
+                )
+            };
         }
     }
 }

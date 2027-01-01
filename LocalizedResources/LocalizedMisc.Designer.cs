@@ -116,6 +116,39 @@ namespace TssUtils.LocalizedResources
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to Sequence contains more than one element.
+        /// </summary>
+        public static string SequenceContainsMoreThanOneElement
+        {
+            get
+            {
+                return ResourceManager.GetString("SequenceContainsMoreThanOneElement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Sequence contains more than one matching element.
+        /// </summary>
+        public static string SequenceContainsMoreThanOneMatchingElement
+        {
+            get
+            {
+                return ResourceManager.GetString("SequenceContainsMoreThanOneMatchingElement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Sequence contains no elements.
+        /// </summary>
+        public static string SequenceContainsNoElements
+        {
+            get
+            {
+                return ResourceManager.GetString("SequenceContainsNoElements", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to Tried getting {0} on a successful {1}.
         /// </summary>
         public static string XAccessOnSuccessfulY

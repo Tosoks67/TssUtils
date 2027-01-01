@@ -52,4 +52,13 @@ używają tego samego aliasu:
     <data name="NoMatchFound" xml:space="preserve">
         <value>Nie znaleziono dopasowania</value>
     </data>
+    <data name="SequenceContainsMoreThanOneElement" xml:space="preserve">
+        <value>Sekwencja zawiera więcej niż jeden element</value>
+    </data>
+    <data name="SequenceContainsMoreThanOneMatchingElement" xml:space="preserve">
+        <value>Sekwencja zawiera więcej niż jeden pasujący element</value>
+    </data>
+    <data name="SequenceContainsNoElements" xml:space="preserve">
+        <value>Sekwencja nie zawiera żadnych elementów</value>
+    </data>
 </root>
