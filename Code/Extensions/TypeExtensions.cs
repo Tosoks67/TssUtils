@@ -5,11 +5,6 @@ namespace TssUtils.Code.Extensions;
 
 public static class TypeExtensions
 {
-    private static readonly ImmutableHashSet<Type> InheritanceChainSkippedClasses =
-        ImmutableHashSet.Create(
-            typeof(object),
-            typeof(ValueType),
-            typeof(Enum)
         );
 
     extension(Type type)
@@ -70,14 +65,8 @@ public static class TypeExtensions
         /// <summary>
         ///     Gets an array containing every base type of <paramref name="type" />
         ///     where the first element is <paramref name="type" /> itself and the last
-        ///     is the farthest non-skipped parent class type
+        ///     is the farthest parent class type (<see cref="System.Object" />)
         /// </summary>
-        /// <remarks>
-        ///     This method skips base types such as
-        ///     <see cref="object" /> or <see cref="ValueType" />.
-        ///     See <see cref="TypeExtensions.InheritanceChainSkippedClasses" />
-        ///     for every skipped class
-        /// </remarks>
         /// <returns>
         ///     Array of every base type of <paramref name="type" />
         ///     including <paramref name="type" /> itself
@@ -88,11 +77,12 @@ public static class TypeExtensions
 
             IEnumerable<Type> GetChain()
             {
-                for (var current = type;
-                     current is not null;
-                     current = current.BaseType)
-                    if (!InheritanceChainSkippedClasses.Contains(current))
-                        yield return current;
+                for (
+                    var current = type;
+                    current is not null;
+                    current = current.BaseType
+                )
+                    yield return current;
             }
         }
     }
