@@ -1,4 +1,6 @@
-﻿namespace TssUtils.Code.Extensions;
+﻿using System.Text;
+
+namespace TssUtils.Code.Extensions;
 
 public static class BasicExtensions
 {
@@ -117,21 +119,27 @@ public static class BasicExtensions
         public string Repeat(int count) => string.Concat(Enumerable.Repeat(str, count));
 
         public string RemoveSuffix(string suffix) =>
-            str.EndsWith(suffix)
+            str.EndsWith(suffix, StringComparison.Ordinal)
                 ? str[..^suffix.Length]
                 : str;
 
         public string RemovePrefix(string prefix) =>
-            str.StartsWith(prefix)
+            str.StartsWith(prefix, StringComparison.Ordinal)
                 ? str[prefix.Length..]
                 : str;
 
         public string ToSpaced(bool lowercase = false)
         {
-            var result =
+            if (str.IsEmpty())
+                return string.Empty;
+
+            var result = new StringBuilder();
+
+            result.Append(
                 lowercase
-                    ? str[0].ToString().ToLower()
-                    : str[0].ToString().ToUpper();
+                    ? char.ToLower(str[0])
+                    : char.ToUpper(str[0])
+            );
 
             for (var i = 1; i < str.Length; i++)
             {
@@ -139,21 +147,28 @@ public static class BasicExtensions
 
                 if (char.IsLower(c) || (char.IsDigit(c) && char.IsDigit(str[i - 1])))
                 {
-                    result += c;
+                    result.Append(c);
                     continue;
                 }
 
                 if (!char.IsLetter(c))
                 {
-                    result += " " + c;
+                    result
+                        .Append(' ')
+                        .Append(c);
                     continue;
                 }
 
-
-                result += " " + (lowercase ? char.ToLower(c) : char.ToUpper(c));
+                result
+                    .Append(' ')
+                    .Append(
+                        lowercase
+                            ? char.ToLower(c)
+                            : char.ToUpper(c)
+                    );
             }
 
-            return result;
+            return result.ToString();
         }
 
         /// <summary>
@@ -163,22 +178,22 @@ public static class BasicExtensions
         ///     characters in those names
         /// </summary>
         /// <returns>The string without any non-uppercase letters</returns>
-        public string OnlyUppercase()
-        {
-            return str.Where(char.IsUpper).Aggregate(string.Empty, static (current, c) => current + c);
-        }
+        public string OnlyUppercase() => string.Concat(str.Where(char.IsUpper));
 
         public string GetInitials(int amount = 2)
         {
+            if (amount <= 0 || str.IsEmpty())
+                return string.Empty;
+
             return string.Concat(
                 str
                     .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
                     .Take(amount)
-                    .Select(static word => word[0])
-            ).ToUpper();
+                    .Select(static word => char.ToUpper(word[0]))
+            );
         }
 
-        public string Replace(char[] charsToReplace, char charToReplaceWith)
+        public string Replace(HashSet<char> charsToReplace, char charToReplaceWith)
         {
             return string.Concat(
                 str.Select(c =>
@@ -216,9 +231,9 @@ public static class BasicExtensions
         }
 
         public string ValueOr(string orStr) =>
-            (string.IsNullOrWhiteSpace(str)
+            string.IsNullOrWhiteSpace(str)
                 ? orStr
-                : str)!;
+                : str!;
 
         public bool IsEmpty() => string.IsNullOrEmpty(str);
 
