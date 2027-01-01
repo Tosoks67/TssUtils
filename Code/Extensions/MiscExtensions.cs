@@ -6,6 +6,7 @@ public static class MiscExtensions
 {
     // ReSharper disable once ReturnTypeCanBeNotNullable
     public static T? Nullable<T>(this T obj) where T : class => obj;
+    public static T? AsNullable<T>(this T obj) where T : struct => obj;
 
     extension<TKey, TValue>(KeyValuePair<TKey, TValue> pair)
     {
