@@ -21,6 +21,5 @@ namespace TssUtils.Code.Classes;
 ///     </code>
 /// </example>
 [MeansImplicitUse]
-[UsedImplicitly]
 [AttributeUsage(AttributeTargets.Method)]
 public class VerifyMethodAttribute : Attribute;

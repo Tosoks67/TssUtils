@@ -1,7 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using JetBrains.Annotations;
 using Microsoft.Build.Framework;
 using TssUtils.Code.Classes;
 using TssUtils.Code.Classes.Results;
@@ -11,7 +10,6 @@ using Task = Microsoft.Build.Utilities.Task;
 
 namespace TssUtils.Code;
 
-[UsedImplicitly]
 [SuppressMessage("ReSharper", "MemberCanBePrivate.Global")]
 [SuppressMessage("ReSharper", "AutoPropertyCanBeMadeGetOnly.Global")]
 public class BuildTask : Task
