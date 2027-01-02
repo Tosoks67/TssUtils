@@ -3,6 +3,7 @@ using JetBrains.Annotations;
 namespace TssUtils.Code.Classes;
 
 [UsedImplicitly]
+[Obsolete("Use StrongBox<T> instead")]
 public sealed class ReferenceWrapper<T>(T value) : IWrapper<T>
 {
     public ReferenceWrapper() : this(default!)
