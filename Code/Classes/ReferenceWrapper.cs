@@ -3,7 +3,7 @@ using JetBrains.Annotations;
 namespace TssUtils.Code.Classes;
 
 [UsedImplicitly]
-public class ReferenceWrapper<T>(T value) : IWrapper<T>
+public sealed class ReferenceWrapper<T>(T value) : IWrapper<T>
 {
     public ReferenceWrapper() : this(default!)
     {
@@ -20,4 +20,5 @@ public class ReferenceWrapper<T>(T value) : IWrapper<T>
     public void operator <<= (T newValue) => Value = newValue;
 
     public static implicit operator T(ReferenceWrapper<T> wrapper) => wrapper.Value;
+    public static implicit operator ReferenceWrapper<T>(T value) => new(value);
 }
