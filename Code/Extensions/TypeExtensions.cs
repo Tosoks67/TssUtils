@@ -78,10 +78,13 @@ public static class TypeExtensions
         ///     For types with C# keyword aliases, the corresponding keyword is used
         ///     instead of the actual type name (e.g. <c>nuint</c> instead of
         ///     <c>UIntPtr</c> or <c>ulong</c> instead of <c>UInt64</c>).
+        ///     <br />
         ///     Nested types are supported, including nested generic types;
         ///     their declaring types are formatted recursively.
+        ///     <br />
         ///     This method supports pointer, array and by-ref types
         ///     including combinations of those.
+        ///     <br />
         ///     It doesn't support function pointer types due to framework limitations
         /// </remarks>
         /// <example>
